@@ -1,6 +1,7 @@
 #! /bin/bash
 
 starting_dir=$(pwd)
+old_pwd=$OLDPWD
 
 if [ $# -eq 0 ]; then
 	cd ~
@@ -22,6 +23,7 @@ do
 		new_dir=$(pwd)
 		if [ $new_dir = $current_dir ]; then
 			cd $starting_dir
+			OLDPWD=$old_pwd
 			echo "scd: '${dir}' not found."
 			return
 		fi
