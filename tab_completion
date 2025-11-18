@@ -1,0 +1,6 @@
+_scd()
+{
+	local cur=${COMP_WORDS[COMP_CWORD]}
+	COMPREPLY=( $(compgen -W "abc bbb zzz" -- $cur) )
+}
+complete -F _scd scd
